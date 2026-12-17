@@ -1,0 +1,1 @@
+CAP NHAT V3: Sao luu JSON tren web cu, dong cac tab cu, chay CAP_NHAT_V3.bat. Xem README.md.
