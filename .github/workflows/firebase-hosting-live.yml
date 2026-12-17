@@ -1,0 +1,32 @@
+name: Deploy Gia Pha to Firebase Hosting
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - 'firebase.json'
+permissions:
+  contents: read
+concurrency:
+  group: firebase-hosting-hodoanchuancach-live
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Firebase authorization
+        env:
+          FIREBASE_CREDENTIAL: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HODOANCHUANCACH }}
+        run: |
+          if [ -z "$FIREBASE_CREDENTIAL" ]; then
+            echo "::error::Firebase authorization is missing. Complete firebase init hosting:github first."
+            exit 1
+          fi
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HODOANCHUANCACH }}
+          projectId: hodoanchuancach
+          channelId: live
